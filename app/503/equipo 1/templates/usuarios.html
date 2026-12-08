@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios y permisos | AsistenciaSegura</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+<header class="barra-superior">
+    <div class="logo">
+        <h2>AsistenciaSegura</h2>
+        <span>CECYTEM Villa del Carbón</span>
+    </div>
+
+    <div class="usuario-admin">
+        <strong>{{ nombre }}</strong>
+        <span>
+            {{ rol }} ·
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        </span>
+    </div>
+</header>
+
+<div class="contenedor">
+
+    <aside class="sidebar">
+        <nav>
+            <a href="#">Panel principal</a>
+            <a href="#">Monitor de carriles</a>
+            <a href="#">Credenciales</a>
+            <a href="#">Alertas WhatsApp</a>
+            <a href="#">Reportes</a>
+            <a href="{{ url_for('usuarios_permisos') }}"
+               class="activo">Usuarios y roles</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+            <span class="seccion">E6 · USUARIOS Y ROLES</span>
+            <h1>Usuarios y permisos</h1>
+            <p>Administra los usuarios y sus permisos dentro del sistema.</p>
+        </div>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alerta {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="acciones">
+
+            <div class="buscador">
+                <label for="buscar">Buscar usuario</label>
+                <input type="text"
+                       id="buscar"
+                       placeholder="Buscar por nombre o correo">
+            </div>
+
+            {% if puede_editar %}
+            <a href="{{ url_for('nuevo_usuario') }}"
+               class="btn-nuevo">
+                + Nuevo usuario
+            </a>
+            {% endif %}
+
+        </div>
+
+        <section class="tarjeta">
+
+            <div class="tabla-contenedor">
+
+                <table id="tablaUsuarios">
+
+                    <thead>
+                        <tr>
+                            <th>NOMBRE</th>
+                            <th>CORREO</th>
+                            <th>ROL</th>
+                            <th>ESTADO</th>
+                            <th>ACCIÓN</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for usuario in usuarios %}
+
+                        <tr>
+                            <td>{{ usuario.nombre }}</td>
+                            <td>{{ usuario.correo }}</td>
+                            <td>{{ usuario.rol }}</td>
+
+                            <td>
+                                {% if usuario.estado == 'Activo' %}
+                                    <span class="estado activo-estado">
+                                        Activo
+                                    </span>
+                                {% else %}
+                                    <span class="estado bloqueado-estado">
+                                        Bloqueado
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if puede_editar %}
+                                <div class="acciones-usuario">
+
+                                    <a href="{{ url_for('editar_usuario', usuario_id=usuario.id) }}"
+                                       class="enlace">
+                                        Editar
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('eliminar_usuario', usuario_id=usuario.id) }}"
+                                          onsubmit="return confirm('¿Estás seguro de que deseas eliminar a {{ usuario.nombre }}? Esta acción no se puede deshacer.');">
+
+                                        <button type="submit"
+                                                class="btn-eliminar">
+                                            Eliminar
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                                {% else %}
+                                    <span class="nota">Solo consulta</span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="sin-registros">
+                                No hay usuarios registrados.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+        <section class="tarjeta matriz">
+
+            <h3>Matriz de permisos</h3>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ROL</th>
+                            <th>PANEL</th>
+                            <th>MONITOR</th>
+                            <th>CREDENCIALES</th>
+                            <th>ALERTAS</th>
+                            <th>REPORTES</th>
+                            <th>USUARIOS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Dirección / Subdirección</td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                        </tr>
+
+                        <tr>
+                            <td>Control Escolar</td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                        </tr>
+
+                        <tr>
+                            <td>Orientadora</td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" checked disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                        </tr>
+
+                        <tr>
+                            <td>Padre de familia</td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                        </tr>
+
+                        <tr>
+                            <td>Alumno</td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                            <td><input type="checkbox" disabled></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="nota">
+                Alumno y padre solo ven su propio historial
+                (pantalla de E1). Solo Dirección y Control Escolar
+                administran los usuarios.
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+    const buscar = document.getElementById("buscar");
+
+    buscar.addEventListener("input", function () {
+
+        const filtro = this.value.toLowerCase().trim();
+
+        const filas = document.querySelectorAll(
+            "#tablaUsuarios tbody tr"
+        );
+
+        filas.forEach(function (fila) {
+
+            const contenido = fila.textContent.toLowerCase();
+
+            fila.style.display = contenido.includes(filtro)
+                ? ""
+                : "none";
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

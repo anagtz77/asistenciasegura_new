@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | AsistenciaSegura</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+<header class="barra-superior">
+    <div class="logo">
+        <h2>AsistenciaSegura</h2>
+        <span>CECYTEM Villa del Carbón</span>
+    </div>
+</header>
+
+<main class="login-contenedor">
+
+    <section class="login-tarjeta">
+
+        <span class="seccion">BIENVENIDO</span>
+
+        <h1>Iniciar sesión</h1>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alerta {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="correo">Correo institucional</label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="usuario@cecytem.edu.mx"
+                required>
+
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Ingresa tu contraseña"
+                required>
+
+            <small>Mínimo 8 caracteres.</small>
+
+            <button type="submit" class="btn-entrar">
+                Entrar
+            </button>
+
+        </form>
+
+        <p class="ayuda-login">
+            El sistema te enviará a tu panel según tu rol.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>
