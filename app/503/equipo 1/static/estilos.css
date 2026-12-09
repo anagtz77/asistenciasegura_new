@@ -649,3 +649,193 @@ tbody tr:hover {
     }
 
 }
+
+/* =====================================
+   PANEL PRINCIPAL
+===================================== */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.tarjeta-dashboard {
+    background: white;
+    border: 1px solid #e9e3df;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.estadistica span {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #817a76;
+    letter-spacing: 0.5px;
+}
+
+.estadistica h2 {
+    font-size: 27px;
+    margin: 8px 0 5px;
+    color: #393438;
+}
+
+.estadistica small {
+    font-size: 10px;
+    color: #817a76;
+}
+
+.panel-inferior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+    gap: 18px;
+}
+
+.titulo-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.titulo-panel h3,
+.carriles h3 {
+    color: #393438;
+    font-size: 15px;
+}
+
+.titulo-panel .enlace {
+    font-size: 10px;
+}
+
+.lecturas {
+    min-width: 0;
+}
+
+.lecturas table {
+    font-size: 10px;
+}
+
+.lecturas th {
+    padding: 11px 8px;
+}
+
+.lecturas td {
+    padding: 12px 8px;
+}
+
+.estado-presente,
+.estado-retardo {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.estado-presente {
+    background: #e1f0e7;
+    color: #397a51;
+}
+
+.estado-retardo {
+    background: #fff0d9;
+    color: #95621c;
+}
+
+.carriles h3 {
+    margin-bottom: 15px;
+}
+
+.carril-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee8e5;
+}
+
+.carril-item strong {
+    font-size: 11px;
+}
+
+.carril-item p {
+    font-size: 10px;
+    color: #817a76;
+    margin-top: 5px;
+}
+
+.conexion {
+    font-size: 9px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.en-linea {
+    color: #398052;
+}
+
+.sin-conexion {
+    color: #a44842;
+}
+
+.aviso-carril {
+    background: #fff0d9;
+    color: #95621c;
+    padding: 11px;
+    margin-top: 15px;
+    border-radius: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.pie-dashboard {
+    text-align: center;
+    color: #9b928e;
+    font-size: 10px;
+    padding: 20px 10px;
+    margin-top: 15px;
+}
+
+/* =====================================
+   RESPONSIVE DEL PANEL
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-inferior {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .estadisticas {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .tarjeta-dashboard {
+        padding: 12px;
+    }
+
+    .estadistica h2 {
+        font-size: 22px;
+    }
+
+    .carril-item {
+        flex-wrap: wrap;
+    }
+
+}
+
