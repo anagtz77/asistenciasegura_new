@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel principal | AsistenciaSegura</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+<header class="barra-superior">
+
+    <div class="logo">
+        <h2>AsistenciaSegura</h2>
+        <span>CECYTEM Villa del Carbón</span>
+    </div>
+
+    <div class="usuario-admin">
+        <strong>{{ nombre }}</strong>
+        <span>
+            {{ rol }} ·
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        </span>
+    </div>
+
+</header>
+
+<div class="contenedor">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <nav>
+
+            <a href="{{ url_for('panel_principal') }}"
+               class="activo">
+                Panel principal
+            </a>
+
+            <a href="#">
+                Monitor de carriles
+            </a>
+
+            <a href="#">
+                Credenciales
+            </a>
+
+            <a href="#">
+                Alertas WhatsApp
+            </a>
+
+            <a href="#">
+                Reportes
+            </a>
+
+            <a href="{{ url_for('usuarios_permisos') }}">
+                Usuarios y roles
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <span class="seccion">
+                HOY · {{ fecha }}
+            </span>
+
+            <h1>Asistencia de hoy</h1>
+
+            <p>
+                Resumen general del registro de asistencia escolar.
+            </p>
+
+        </div>
+
+        <!-- TARJETAS DE ESTADISTICAS -->
+        <section class="estadisticas">
+
+            <div class="estadistica tarjeta-dashboard">
+                <span>ALUMNOS INSCRITOS</span>
+                <h2>{{ inscritos }}</h2>
+                <small>Alumnos registrados</small>
+            </div>
+
+            <div class="estadistica tarjeta-dashboard">
+                <span>PRESENTES</span>
+                <h2>{{ presentes }}</h2>
+                <small>{{ porcentaje_presentes }}% del plantel</small>
+            </div>
+
+            <div class="estadistica tarjeta-dashboard">
+                <span>RETARDOS</span>
+                <h2>{{ retardos }}</h2>
+                <small>Registros con retardo</small>
+            </div>
+
+            <div class="estadistica tarjeta-dashboard">
+                <span>FALTAS</span>
+                <h2>{{ faltas }}</h2>
+                <small>Ausencias registradas</small>
+            </div>
+
+        </section>
+
+        <!-- LECTURAS Y CARRILES -->
+        <section class="panel-inferior">
+
+            <div class="tarjeta-dashboard lecturas">
+
+                <div class="titulo-panel">
+
+                    <h3>Últimas lecturas</h3>
+
+                    <a href="#" class="enlace">
+                        Ver monitor
+                    </a>
+
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>HORA</th>
+                                <th>ALUMNO</th>
+                                <th>GRUPO</th>
+                                <th>CARRIL</th>
+                                <th>ESTATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for lectura in lecturas %}
+
+                            <tr>
+
+                                <td>{{ lectura.hora }}</td>
+
+                                <td>{{ lectura.alumno }}</td>
+
+                                <td>{{ lectura.grupo }}</td>
+
+                                <td>{{ lectura.carril }}</td>
+
+                                <td>
+
+                                    {% if lectura.estatus == 'Retardo' %}
+
+                                        <span class="estado-retardo">
+                                            Retardo
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-presente">
+                                            Puntual
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="sin-registros">
+                                    No hay lecturas registradas.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- ESTADO DE CARRILES -->
+            <div class="tarjeta-dashboard carriles">
+
+                <h3>Carriles</h3>
+
+                {% for carril in carriles %}
+
+                <div class="carril-item">
+
+                    <div>
+                        <strong>{{ carril.nombre }}</strong>
+                        <p>{{ carril.ubicacion }}</p>
+                    </div>
+
+                    {% if carril.estado == 'En línea' %}
+
+                        <span class="conexion en-linea">
+                            ● En línea
+                        </span>
+
+                    {% else %}
+
+                        <span class="conexion sin-conexion">
+                            ● Sin conexión
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+                <div class="aviso-carril">
+                    {{ aviso_carril }}
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="pie-dashboard">
+            AsistenciaSegura · CECYTEM Villa del Carbón
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
