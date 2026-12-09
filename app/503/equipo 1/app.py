@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 import mysql.connector
 from werkzeug.security import check_password_hash, generate_password_hash
 from functools import wraps
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -69,7 +70,7 @@ def administracion_requerida(funcion):
 def login():
 
     if "usuario_id" in session:
-        return redirect(url_for("usuarios_permisos"))
+        return redirect(url_for("panel_principal"))
 
     if request.method == "POST":
 
@@ -113,6 +114,95 @@ def login():
         flash("Correo o contraseña incorrectos", "error")
 
     return render_template("login.html")
+
+
+# ==========================================
+# PANEL PRINCIPAL
+# ==========================================
+
+@app.route("/panel-principal")
+@login_requerido
+def panel_principal():
+
+    # DATOS DE EJEMPLO
+    # Posteriormente se conectarán con MySQL.
+
+    inscritos = 512
+    presentes = 487
+    retardos = 18
+    faltas = 25
+
+    porcentaje_presentes = round(
+        (presentes / inscritos) * 100, 1
+    ) if inscritos > 0 else 0
+
+    # ULTIMAS LECTURAS DE EJEMPLO
+
+    lecturas = [
+        {
+            "hora": "07:16",
+            "alumno": "Diego Ramírez Cruz",
+            "grupo": "501",
+            "carril": "Carril 1",
+            "estatus": "Retardo"
+        },
+        {
+            "hora": "07:09",
+            "alumno": "Ana Sofía Pérez Gil",
+            "grupo": "303",
+            "carril": "Carril 2",
+            "estatus": "Puntual"
+        },
+        {
+            "hora": "07:08",
+            "alumno": "Luis Ángel Torres",
+            "grupo": "501",
+            "carril": "Carril 1",
+            "estatus": "Puntual"
+        },
+        {
+            "hora": "07:05",
+            "alumno": "Valeria Núñez Soto",
+            "grupo": "105",
+            "carril": "Carril 3",
+            "estatus": "Puntual"
+        }
+    ]
+
+    # ESTADO DE LOS CARRILES
+
+    carriles = [
+        {
+            "nombre": "Carril 1",
+            "ubicacion": "Entrada principal",
+            "estado": "En línea"
+        },
+        {
+            "nombre": "Carril 2",
+            "ubicacion": "Entrada principal",
+            "estado": "En línea"
+        },
+        {
+            "nombre": "Carril 3",
+            "ubicacion": "Acceso lateral",
+            "estado": "Sin conexión"
+        }
+    ]
+
+    return render_template(
+        "dashboard.html",
+        nombre=session["nombre"],
+        rol=session["rol"],
+        fecha=datetime.now().strftime("%d/%m/%Y"),
+        inscritos=inscritos,
+        presentes=presentes,
+        retardos=retardos,
+        faltas=faltas,
+        porcentaje_presentes=porcentaje_presentes,
+        lecturas=lecturas,
+        carriles=carriles,
+        aviso_carril="El carril 3 no está enviando lecturas desde las 07:02."
+    )
 
 
 # ==========================================
@@ -501,3 +591,4 @@ def logout():
 # ==========================================
 if __name__ == "__main__":
     app.run(debug=True)
+
